@@ -1,0 +1,12 @@
+extends: base.yaml
+simulation:
+  policies: [none, naive, censored, ssa_naive, ssa_aware, oracle]
+  # A full recovery prefix precedes even the longest (60-day) forecast window.
+  warmup: 120
+ssa:
+  recovery_window: 60
+  # Equal-weight history-only baseline; no context advantage over Poisson.
+  forecast_gamma: 0.0
+  recovery_gamma: 0.0
+  forecast_weekday_penalty: 0.0
+  recovery_weekday_penalty: 0.0

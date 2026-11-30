@@ -5,8 +5,11 @@ from scipy.sparse import coo_matrix, vstack
 from scipy.stats import poisson
 
 
-def optimize(e, receipts, c, rates=None, cdf=None):
+def optimize(e, receipts, c, rates=None, cdf=None, marginal_cost=None):
     """Return x (integer transfers). CDF callable (store index, integer thresholds).
+
+    Alternatively marginal_cost(i, q) supplies exact C_i(q+1)-C_i(q).
+    This also handles fractional empirical scenarios without rounding them.
 
     Split unit inventory slots by increasing marginal cost; for integer transfers,
     continuous slots have an integral optimal filling. LP is tried first; fractional
@@ -43,7 +46,9 @@ def optimize(e, receipts, c, rates=None, cdf=None):
         u=int(min(e.sum(),e[i]+incoming[i]))
         if net['total_capacity'] is not None: u=min(u,e[i]+net['total_capacity'])
         if net['store_capacity'] is not None: u=min(u,max(e[i],net['store_capacity']-r[i]))
-        marginal=(h+b)*np.asarray(cdf(i,r[i]+np.arange(u)))-b
+        slots = r[i]+np.arange(u)
+        marginal = ((h+b)*np.asarray(cdf(i,slots))-b if marginal_cost is None
+                    else np.asarray(marginal_cost(i, slots)))
         start=len(obj); obj.extend(marginal.tolist()); cap.extend([1]*u)
         er.extend([i]*u); ec.extend(range(start,start+u)); ev.extend([1]*u)
     shape=(n,len(obj)); A=coo_matrix((ev,(er,ec)),shape=shape).tocsr()

@@ -1,0 +1,10 @@
+extends: empirical_replay.yaml
+simulation:
+  policies: [naive, censored, ssa_naive, ssa_aware]
+  warmup: 120
+ssa:
+  recovery_window: 60
+  forecast_gamma: 0.0
+  recovery_gamma: 0.0
+  forecast_weekday_penalty: 0.0
+  recovery_weekday_penalty: 0.0

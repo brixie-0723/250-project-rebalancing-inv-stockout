@@ -1,0 +1,10 @@
+extends: empirical_in_stock.yaml
+simulation:
+  policies: [none, naive, censored, ssa_naive, ssa_aware, oracle]
+  warmup: 120
+ssa:
+  recovery_window: 60
+  forecast_gamma: 0.0
+  recovery_gamma: 0.0
+  forecast_weekday_penalty: 0.0
+  recovery_weekday_penalty: 0.0

@@ -49,8 +49,17 @@ def validate(c):
     for k in ('arc_capacity','total_capacity','store_capacity'):
         v=c['network'][k]
         if v is not None and (v < 0 or int(v) != v): raise ValueError(f'Invalid {k}')
-    if not set(s['policies']) <= {'none','naive','censored','oracle'} or not s['policies']:
+    if not set(s['policies']) <= {'none','naive','censored','oracle','ssa_naive','ssa_aware'} or not s['policies']:
         raise ValueError('Unknown/empty policy list')
+    if set(s['policies']) & {'ssa_naive', 'ssa_aware'}:
+        a = c['ssa']
+        if type(a['recovery_window']) is not int or a['recovery_window'] < 1:
+            raise ValueError('Positive integer SSA recovery_window required')
+        for key in ('forecast_gamma', 'recovery_gamma', 'forecast_weekday_penalty', 'recovery_weekday_penalty'):
+            if not np.isfinite(a[key]) or a[key] < 0:
+                raise ValueError('SSA decay and similarity penalties must be finite and nonnegative')
+        if 'ssa_aware' in s['policies'] and s['warmup'] < e['window'] + a['recovery_window']:
+            raise ValueError('SSA-aware warmup must cover recovery_window + forecast window')
     if not c['scenarios']: raise ValueError('No scenarios')
     if not 0 < e['decay'] <= 1: raise ValueError('Invalid decay')
     if s['seed']==s['tuning_seed']: raise ValueError('Tuning and evaluation seeds must differ')

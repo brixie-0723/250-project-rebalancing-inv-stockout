@@ -7,8 +7,8 @@ import matplotlib.pyplot as plt
 
 def plot(output):
     out=Path(output); df=pd.read_csv(out/'replications.csv')
-    if 'window' in df and df.variant.str.startswith('estimation.window=').any():
-        learners = df[df.policy.isin(['naive', 'censored']) &
+    if 'window' in df:
+        learners = df[df.policy.isin(['naive', 'censored', 'ssa_naive', 'ssa_aware']) &
                       (df.variant.eq('base') | df.variant.str.startswith('estimation.window='))].copy()
         learners['store_days'] = learners.stores * learners.days
         comparison = learners.groupby(['scenario', 'policy', 'window']).agg(

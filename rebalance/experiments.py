@@ -51,17 +51,19 @@ def summarize(df):
     keys=['scenario','variant','network','policy']; measures=['total_cost','fill_rate','stockout_rate','censor_rate','transfer_units','average_end_inventory','terminal_inventory','forecast_rmse','bound_hit_rate']
     if 'forecast_bias' in df:
         measures.append('forecast_bias')
+    measures.extend(k for k in ('recovery_fallback_rate', 'recovery_rmse_censored') if k in df)
     summary=df.groupby(keys,dropna=False)[measures].agg(['mean','std','count']); summary.columns=['_'.join(x) for x in summary.columns]
     summary=summary.reset_index()
     paired=[]
     for group,g in df.groupby(['scenario','variant','network']):
         for measure in ['total_cost','fill_rate','stockout_rate','forecast_rmse']:
             p=g.pivot(index='replication',columns='policy',values=measure)
-            if not {'naive','censored'}<=set(p): continue
-            delta=(p['censored']-p['naive']).dropna(); n=len(delta)
-            if not n: continue
-            mean=delta.mean(); half=student_t.ppf(.975,n-1)*delta.std(ddof=1)/np.sqrt(n) if n>1 else np.nan
-            paired.append(dict(zip(['scenario','variant','network'],group),metric=measure,n=n,mean_difference=mean,ci_low=mean-half,ci_high=mean+half))
+            for baseline, treatment in [('naive', 'censored'), ('ssa_naive', 'ssa_aware'), ('censored', 'ssa_aware')]:
+                if not {baseline, treatment}<=set(p): continue
+                delta=(p[treatment]-p[baseline]).dropna(); n=len(delta)
+                if not n: continue
+                mean=delta.mean(); half=student_t.ppf(.975,n-1)*delta.std(ddof=1)/np.sqrt(n) if n>1 else np.nan
+                paired.append(dict(zip(['scenario','variant','network'],group),baseline=baseline,treatment=treatment,metric=measure,n=n,mean_difference=mean,ci_low=mean-half,ci_high=mean+half))
     return summary,pd.DataFrame(paired)
 
 

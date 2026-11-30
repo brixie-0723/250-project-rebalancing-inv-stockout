@@ -1,48 +1,284 @@
-# Stockout-aware inventory rebalancing
+# Stockout-aware Inventory Rebalancing
 
-How much demand do stockouts hide, and does correcting the forecast improve transfers? Each night a five-store network chooses transfers to minimize expected next-day holding, shortage and transfer costs. The naive estimator averages recent sales. The stockout-aware estimator treats a sellout as a lower bound on demand. Both see their own simulated sales and opening inventory. Policies and windows face matched demand and replenishment within each setting.
+This repository studies how a retailer can learn demand from incomplete sales records and use that knowledge to move inventory between stores. It contains the simulator, demand estimators, overnight transfer optimizer, and experiments for the INDENG 250 project.
 
-## The six experiments
+## 1. Research Objective
 
-| Experiment | Design and question |
+A store that sells out reveals less about demand than a store with stock left over. If it opens with ten units and sells all ten, demand could have been ten, fifteen, or more. Treating those ten sales as exact demand can lead to persistent underestimation, especially when demand is rising.
+
+We study this problem in a network where stores can transfer their remaining inventory overnight. The project asks three questions:
+
+1. Does accounting for stockout censoring improve transfer decisions?
+2. When does a fitted parametric distribution perform better than a weighted empirical distribution, and when does the reverse hold?
+3. How do rolling updates, changes in local demand, and transportation constraints affect the value of rebalancing?
+
+Two learning routes feed the same transfer optimizer:
+
+| | Parametric route (P) | Nonparametric route (NP) |
+|---|---|---|
+| Demand representation | A fitted Poisson distribution | A weighted distribution of historical demand estimates |
+| Stockout treatment | Censored likelihood | Historical demand recovery before forecasting |
+| Daily update | Refit on a rolling window | Recover the latest record and update SSA weights |
+
+Comparisons within each route test the value of accounting for stockouts. Comparisons between routes evaluate the complete learning pipelines, including their different treatments of censored observations.
+
+## 2. System Setting
+
+The retailer sells one product across five stores. Inventory and transfers are integer quantities, unmet demand is lost, and customers do not switch stores in response to stockouts. Demand is generated before policies are evaluated and does not depend on their decisions.
+
+Each day follows the same sequence:
+
+```text
+Sales → closing learning → overnight transfers  → scheduled replenishment → next day's sales
+```
+
+A policy observes its own opening inventory and sales. When sales are below opening inventory, demand is observed exactly. A sellout provides only a lower bound; zero opening inventory provides no demand information. The evaluator retains latent demand to measure shortages, but the learning policies cannot access it.
+
+Only closing stock can be transferred, and units received from another store cannot be forwarded during the same night. External replenishment is fixed in advance and arrives after transfers. The core model has no storage limit, intraday replenishment, pricing decision, or expiration. Holding cost measures the cost of carrying stock, not food waste.
+
+Performance is measured by cumulative holding, shortage, and transportation costs. The default unit costs are 1, 5, and 0.5, respectively. Each directed lane can carry 15 units per night, with a network-wide limit of 25 units.
+
+## 3. Demand Learning Methods
+
+### 3.1 Parametric Route: Rolling Poisson Estimation
+
+**P-naive** fits the Poisson rate using recent sales as if they were exact demand. With equal weights, this is simply the mean sales over the forecast window.
+
+**P-aware** fits the rate using a censored likelihood. An uncensored record contributes the probability of its observed sales; a sellout at opening inventory `I` contributes `P(D >= I)`. For integer demand, this includes demand equal to inventory. Zero-inventory observations do not affect the likelihood.
+
+Both estimators update each evening. The default rate bounds are 0.0001 and 150. If a window contains no informative observations, P-aware retains its previous estimate, or uses the initial fallback rate of 15. If every informative observation is censored, the estimate reaches the upper bound. The experiment records how often this happens.
+
+The Overleaf formulation allows a general demand family. The implemented learner currently fits Poisson rates; fitting negative binomial or other families remains an extension. See [estimation.py](rebalance/estimation.py).
+
+### 3.2 Nonparametric Route: Recovery Followed by SSA
+
+**NP-naive** uses recent sales as the support of an empirical demand distribution. **NP-aware** first estimates demand for censored records, then uses the recovered history for forecasting.
+
+Recovery proceeds chronologically. For a censored day, eligible donors are earlier days at the same store when demand was observed exactly and was at least the censored day's opening inventory. NP-aware takes a weighted average of these donors. If none is available, it keeps the inventory threshold as a lower-bound estimate and flags the record as a fallback. A fallback of zero does not establish that demand was zero.
+
+Recovered values are frozen after that day's close. They are never treated as exact observations when recovering later records. The current recovery lookback is 60 days.
+
+Similar Scenario Average (SSA) assigns forecast weights according to recency and optional weekday similarity:
+
+```text
+weight ∝ exp(-forecast_gamma × age
+             - forecast_weekday_penalty × weekday_mismatch)
+```
+
+Recovery has separate decay and weekday parameters. The reported experiments set all four penalties to zero, giving the equal-weight, history-only special case of SSA. They do not use weather, promotions, or a tuned contextual forecasting model. The donor recovery rule is a project baseline motivated by the recovery-then-forecasting approach in FreshRetailNet, rather than a reproduction of that paper's recovery models. See [ssa.py](rebalance/ssa.py).
+
+### 3.3 Shared Predictive Interface
+
+Both routes provide a predictive distribution for each store. The parametric route supplies a Poisson distribution; the nonparametric route supplies historical scenario values and their normalized weights. The optimizer evaluates expected inventory costs under these distributions, rather than using only their means.
+
+Donor averages can be fractional even though physical inventory is integer. These values remain fractional when their costs are evaluated. This avoids changing the recovered distribution through rounding.
+
+## 4. Shared Rebalancing Optimization
+
+Each evening, the optimizer selects transfers to minimize transportation cost plus expected next-day holding and shortage costs. The same transfer plan must serve all possible next-day demand outcomes. Outbound shipments cannot exceed a store's closing stock, and both lane and total transport capacities must be respected.
+
+The implementation calculates the expected cost change from adding one unit of inventory. It uses the Poisson CDF for route P and a weighted sum over empirical scenarios for route NP. The resulting piecewise-linear problem is solved as an LP first; if the transfer solution is fractional, an MILP enforces integer shipments.
+
+This implements the objective and constraints of the Overleaf scenario formulation while evaluating the distributions directly. It does not sample additional Poisson scenarios. Both routes use the same optimizer and solver settings.
+
+The problem is solved again each evening using current stock. It considers the next selling day, so it is not an exact solution to the full multi-period inventory problem. See [optimization.py](rebalance/optimization.py) and [simulation.py](rebalance/simulation.py).
+
+## 5. Experimental Design
+
+### 5.1 Policies and Fair Comparisons
+
+| Policy | Code name | Information used |
+|---|---|---|
+| P-naive | `naive` | Recent sales treated as exact demand |
+| P-aware | `censored` | Recent sales and inventory thresholds |
+| NP-naive | `ssa_naive` | Recent sales as empirical scenarios |
+| NP-aware | `ssa_aware` | Chronologically recovered demand scenarios |
+| No transfer | `none` | Leaves all inventory at its current store |
+| Distribution-informed oracle | `oracle` | Knows the simulator's next-day demand distribution |
+
+The oracle uses the same one-day optimizer and physical constraints. It is an information benchmark, not a multi-period optimum. In the empirical replay, it knows the next-day demand proxy and its randomized-rounding distribution.
+
+Within each setting, policies share latent demand, replenishment, initial stock, and warm-up observations. Once transfers begin, their inventory paths and stockout feedback can differ. Forecast windows are 7, 14, 28, and 60 days, with 28 days used for the main comparison. Evaluation and tuning seeds are separate.
+
+The completed two-route synthetic suite uses 120 warm-up days, allowing a 60-day recovery prefix before the longest forecast window. All policies use this same warm-up. The earlier Poisson-only suites use 60 days. Their results are kept separately because changing warm-up also changes the simulated paths; comparisons between routes use only the common 120-day suite.
+
+### 5.2 Synthetic Experiments
+
+Each setting has 180 evaluation days and 30 replications. Baseline store demand rates are `[10, 15, 20, 25, 30]`. Initial stock is 1.5 days of baseline demand, and daily replenishment is 95% of baseline demand, with randomized rounding to integer units.
+
+| Scenario | Design | Question |
+|---|---|---|
+| Stable demand | Fixed Poisson rates throughout evaluation | How much does a longer window reduce estimation noise? |
+| Permanent spatial shift | Demand shifts toward some stores on day 55, while total expected demand stays fixed | How well do policies adapt to a lasting change in location? |
+| Upward drift | All rates rise 30% over days 55–144; supply stays at its baseline level | How useful is better learning when the network is short of stock overall? |
+| Temporary local spike | The spatial shift lasts from day 55 through day 68, then ends | How do policies respond during the shock and the following 14-day recovery period? |
+
+The completed comparison in [outputs/ssa](outputs/ssa) contains 480 setting/window/replication combinations and 2,880 policy results. All four scenarios use Poisson-generated demand. The generator also supports negative binomial and mixture demand, but those comparisons have not yet been run in this suite.
+
+### 5.3 FreshRetailNet Semi-synthetic Experiments
+
+The empirical experiments use FreshRetailNet records through June 2, 2024 for calibration and replay June 3–25 in calendar order. A common scale within each network preserves relative sales differences, and randomized rounding produces integer demand proxies. Inventory, receipts, and costs are simulated.
+
+| Experiment | Sample | Demand proxy |
+|---|---|---|
+| Artificial stockouts on observed sales | 30 five-store networks in 10 cities | Recorded sales from stores with complete evaluation records and no reported business-hour stockouts |
+| Historical replay | 51 five-store networks in 17 cities | Observed sales on in-stock days; on stockout days, the larger of observed sales and the training-period in-stock median for that store, product, and weekday |
+
+Missing records in the historical replay use the training-period median estimate. Each policy then experiences fresh stockouts under its own simulated inventory, rather than inheriting historical stockout flags under counterfactual transfers.
+
+Both experiments compare a reference supply setting with a scarce setting. The reference uses initial coverage of 1.5 days and daily replenishment of 95% of baseline demand; the scarce setting uses 0.75 days and 75%. There are ten replications over the same 23 historical dates.
+
+The saved empirical results compare the Poisson learners. The observed-sales suite also includes no-transfer and oracle benchmarks. SSA configurations are available for both experiments and have passed single-network integration checks, but the full empirical SSA suites have not been run.
+
+### 5.4 Evaluation Metrics
+
+The main operational measures are cost per store-day and fill rate, the fraction of demand served. Outputs also record holding, shortage, and transportation costs separately, along with transfer volumes, closing inventory, and the availability of stock to send elsewhere.
+
+Forecast bias is prediction minus the simulator's conditional mean, or minus the demand proxy in a replay. RMSE measures error against that same target. Recovery RMSE is different: it compares recovered censored records with realized latent demand available only to the evaluator.
+
+Diagnostics include parameter upper-bound hits, zero-exposure windows, and recovery fallbacks. The recovery fallback rate is calculated among censored store-days. Paired comparisons use the same replication on both sides and report the mean difference with a 95% paired t confidence interval.
+
+## 6. Results and Interpretation
+
+### 6.1 Does Stockout-aware Learning Help?
+
+The table below reports mean cost per store-day at the 28-day window from the common two-route synthetic suite. Lower values are better.
+
+| Scenario | P-naive | P-aware | NP-naive | NP-aware |
+|---|---:|---:|---:|---:|
+| Stable demand | 8.939 | 8.979 | 9.096 | 9.064 |
+| Permanent spatial shift | 25.061 | 16.640 | 150.412 | 128.792 |
+| Upward drift | 20.423 | 20.456 | 20.496 | 20.478 |
+| Temporary local spike | 13.191 | 12.057 | 17.854 | 15.515 |
+
+Censored likelihood helps the Poisson learner most under spatial changes. It reduces cost substantially after the permanent shift and during the temporary shock, but offers no cost improvement in the stable or upward-drift settings at this window.
+
+Recovery improves the SSA baseline in all four settings. Under the permanent shift, NP-aware costs 21.620 less per store-day than NP-naive; the paired 95% interval for aware minus naive is [-28.245, -14.995]. The improvement is much smaller when demand is stable or rises across the whole network.
+
+### 6.2 Parametric vs Nonparametric Learning
+
+P-aware has lower cost than NP-aware in all four settings at 28 days. The largest gap occurs after the permanent spatial shift: NP-aware costs 112.152 more per store-day, with a paired 95% interval of [104.323, 119.981].
+
+In that setting, NP-aware falls back to the inventory lower bound on an average of 49.17% of censored records. This is consistent with a weakness of the donor baseline: earlier exact observations may contain few examples of newly elevated demand, and the empirical distribution cannot extrapolate beyond its support. The result motivates testing better recovery methods. It does not establish that nonparametric forecasting is generally inferior, particularly since the current generator matches the Poisson learner's distributional assumption.
+
+### 6.3 Window Length and Adaptation
+
+Longer windows help in the stable setting, while the Poisson learners benefit from shorter windows after abrupt changes. In the two-route suite, P-aware with a 7-day window costs 20.04 per store-day during the temporary shock and 11.24 during recovery. With 28 days, those costs rise to 32.25 and 20.34.
+
+Changing the window alone does much less for SSA in the permanent-shift setting: NP-aware costs remain between roughly 123 and 129 across the four windows. This suggests that recovery and support limitations deserve attention alongside adaptation speed.
+
+The [window comparison](outputs/ssa/window_comparison.csv), [shock and recovery table](outputs/ssa/spike_recovery.csv), and [paired differences](outputs/ssa/paired_differences.csv) contain the full results. Recovery diagnostics are in [summary.csv](outputs/ssa/summary.csv).
+
+![Cost by forecast window for the four learning policies](outputs/ssa/window_costs.png)
+
+### 6.4 Empirical Evidence
+
+The completed empirical comparisons show a larger change in average forecast bias than in operating cost. In the observed-sales experiment, lowering inventory shifts P-naive's 28-day bias from -1.52 to -4.92 units per store-day, with a downward shift in all ten cities. Under scarcity, P-aware's bias is +0.48. Costs are 40.429 for P-naive and 40.327 for P-aware, a reduction of about 0.25%.
+
+In the historical replay, P-naive's bias falls from -6.26 to -10.09 under scarcity, with a downward shift in all 17 cities. P-aware's scarce-setting bias is -0.64, although its higher RMSE indicates larger individual errors. A smaller average bias therefore does not necessarily mean more accurate forecasts or much better transfer decisions.
+
+These results come from the 60-day warm-up Poisson suites. See the [observed-sales comparison](outputs/empirical_in_stock/window_comparison.csv), its [city results](outputs/empirical_in_stock/city_comparison.csv), and the [historical replay comparison](outputs/empirical_replay/window_comparison.csv).
+
+## 7. Limitations and Next Experiments
+
+Persistent stockouts limit what either route can learn. The Poisson fit can reach its imposed rate bound, while the donor method can run out of suitable observations. Point recovery also omits uncertainty about lost demand. Neither policy deliberately transfers inventory to learn more about demand.
+
+The empirical evidence has additional limits. Stores with no reported business-hour stockouts are a selected sample, and those flags do not prove that all daily demand was observed. Historical replay depends on an imputation assumption. Both use simulated warm-up records; because evaluation lasts only 23 days, the 28- and 60-day windows retain simulated history throughout the test. Ten repetitions of those dates do not represent ten independent historical demand paths. The results describe a simulated inventory system using real sales patterns, rather than measured savings at the retailer.
+
+The next experiments should test negative binomial and mixture demand, compare rolling learning with parameters or reference archives frozen after warm-up, and vary supply and transportation constraints. Stronger recovery methods and sensitivity to the Poisson rate bound would help explain the current failure cases. General-family fitting, fixed-after-warm-up policies, and these sensitivity studies remain unfinished parts of the Overleaf plan.
+
+## 8. Repository Structure and Reproduction
+
+| Path | Contents |
 |---|---|
-| **Stable demand** | Each store has a fixed daily Poisson rate. How much does a longer window reduce forecast noise? |
-| **Permanent spatial shift** | On day 55, demand shifts toward some stores while the total stays fixed. How quickly do transfers adapt? |
-| **Upward drift** | All store rates rise 30% over days 55–144 while supply stays tied to baseline demand. Does faster learning help when stock is scarce everywhere? |
-| **Temporary local spike** | The same spatial shift lasts from day 55 through day 68. Demand returns to baseline on day 69. Compare transfer policies during the spike and the next 14 days. |
-| **Artificial stockouts on observed sales — primary empirical test** | Across 30 networks in 10 cities, every selected store has complete records and zero reported business-hour stockouts on each evaluation date. The evaluator retains recorded sales, and each policy sees only the units its inventory can serve. |
-| **Central historical replay — robustness check** | Across 51 networks in 17 cities, retain observed in-stock sales. On a recorded stockout day, use the larger of observed sales and the historical in-stock median for the store, product and weekday. This estimates demand lost during historical stockouts. |
+| `rebalance/demand.py` | Demand generation and replay paths |
+| `rebalance/estimation.py`, `rebalance/ssa.py` | Parametric estimation and recovery/SSA |
+| `rebalance/optimization.py`, `rebalance/simulation.py` | Transfers and daily inventory dynamics |
+| `rebalance/calibration.py` | FreshRetailNet network selection and demand proxies |
+| `rebalance/experiments.py`, `rebalance/report.py` | Replications, paired comparisons, tables, and plots |
+| `configs/` | Shared settings and experiment configurations |
+| `data/` | Calibrated network inputs |
+| `outputs/` | Saved configurations, metrics, and figures |
+| `tests/` | Likelihood, recovery, optimization, and simulation checks |
 
-Both empirical tests use FreshRetailNet sales through June 2, 2024 for calibration and replay June 3–25 in calendar order, without added drift. A common scale per network preserves relative sales differences. Randomized rounding yields integer counts. The reference setting starts with 1.5 days of baseline stock and receives 95% of baseline demand daily. The scarce setting starts with 0.75 days and receives 75%. Supply, inventory and costs are simulated. Consistently available stores are a selected sample, and the imputed replay depends on its lost-sales assumption.
+### Installation and tests
 
-## Results
-
-Compare **7-, 14-, 28- and 60-day windows**. Use **28 days** for the headline empirical comparison. Forecast bias is forecast minus demand proxy in units per store-day. Negative values mean underestimation. RMSE measures the magnitude of errors. Cost per store-day includes holding, shortage and transfers. Fill rate is the share of demand served.
-
-- **Synthetic:** [window comparison](outputs/synthetic/window_comparison.csv), [spike and recovery costs](outputs/synthetic/spike_recovery.csv), [independent tuning run](outputs/synthetic/tuning/window_comparison.csv). Thirty replications per setting, 60 warmup days and 180 evaluation days.
-- **Primary empirical:** [window comparison](outputs/empirical_in_stock/window_comparison.csv) and [city-level results](outputs/empirical_in_stock/city_comparison.csv).
-- **Robustness check:** [window comparison](outputs/empirical_replay/window_comparison.csv) and [city-level results](outputs/empirical_replay/city_comparison.csv). Both empirical runs use 60 simulated warmup days and 10 replications on the same 23 historical dates.
-
-**Main finding.** In the observed-sales test, lower inventory shifted the naive 28-day forecast downward in all 10 cities. Pooled bias moved from −1.52 to −4.92 units/store-day. The stockout-aware policy averaged +0.48 under scarcity. The corresponding costs were 40.429 (naive) and 40.327 (stockout-aware). On the central imputed replay, naive bias fell from −6.26 to −10.09, with a downward shift in all 17 cities. The stockout-aware policy averaged −0.64 under scarcity, while its higher RMSE reflects larger individual errors. Both empirical comparisons show a larger effect on average forecast bias than on cost.
-
-In the independent synthetic evaluation, the 7-day stockout-aware window cost 19.39 per store-day during the spike and 11.03 during recovery. With 28 days, those costs were 31.54 and 18.50. Saved synthetic rows from the three earlier scenarios predate signed bias reporting. Their bias cells are blank.
-
-## Reproduce
-
-From the repo root, use Python 3.10+ and install with `python -m pip install -e ".[test,data]"`. The two calibrated inputs are already in `data/`. To rebuild them from the local FreshRetailNet extract:
+Use Python 3.10 or later and run commands from the repository root:
 
 ```bash
-python -m rebalance calibrate --input data/train.parquet --in-stock-replay --output data/networks-in-stock.json
-python -m rebalance calibrate --input data/train.parquet --include-replay --output data/networks-replay.json
+python -m pip install -e ".[test,data]"
+python -m pytest -q
 ```
 
-Run each suite, then generate its comparison tables and charts with `python -m rebalance plot --output DIR`.
+### Synthetic comparison
+
+Run all four scenarios and forecast windows, then generate tables and figures:
 
 ```bash
-python -m rebalance run --config configs/base.yaml --sweep --phase tuning --workers 6 --output outputs/synthetic/tuning
-python -m rebalance run --config configs/base.yaml --sweep --workers 6 --output outputs/synthetic
-python -m rebalance run --config configs/empirical_in_stock.yaml --sweep --workers 6 --output outputs/empirical_in_stock
-python -m rebalance run --config configs/empirical_replay.yaml --sweep --workers 6 --output outputs/empirical_replay
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m rebalance run \
+  --config configs/ssa.yaml --sweep --workers 4 --output outputs/ssa
+python -m rebalance plot --output outputs/ssa
 ```
 
-Shared parameters are in `configs/defaults.yaml`. Use `--scenario NAME` for one scenario, omit `--sweep` for its baseline window, or run `python -m rebalance run --config configs/smoke.yaml --output outputs/smoke` for a quick check. Each run saves its effective settings, network manifest and replication-level metrics. Run `python -m pytest -q` for tests.
+The thread settings avoid competition between numerical-library threads and the parallel experiment workers. Use `--scenario spatial_shift` to select one scenario, omit `--sweep` for the 28-day baseline, or add `--save-daily` for store-level trajectories and recovery flags.
+
+The earlier Poisson-only evaluation and its separate tuning run are reproducible with:
+
+```bash
+python -m rebalance run --config configs/base.yaml --sweep \
+  --phase tuning --workers 4 --output outputs/synthetic/tuning
+python -m rebalance run --config configs/base.yaml --sweep \
+  --workers 4 --output outputs/synthetic
+```
+
+A small Poisson smoke test is available through `configs/smoke.yaml`.
+
+### Semi-synthetic experiments
+
+The calibrated network files are included in `data/`. To reproduce the completed Poisson comparisons:
+
+```bash
+python -m rebalance run --config configs/empirical_in_stock.yaml \
+  --sweep --workers 4 --output outputs/empirical_in_stock
+python -m rebalance run --config configs/empirical_replay.yaml \
+  --sweep --workers 4 --output outputs/empirical_replay
+```
+
+To run the pending comparisons that include SSA:
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m rebalance run \
+  --config configs/ssa_empirical_in_stock.yaml --sweep --workers 4 \
+  --output outputs/ssa_empirical_in_stock
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m rebalance run \
+  --config configs/ssa_empirical_replay.yaml --sweep --workers 4 \
+  --output outputs/ssa_empirical_replay
+```
+
+For any completed run, use `python -m rebalance plot --output DIR` to generate its reports. To rebuild the calibrated inputs, supply a local FreshRetailNet extract; `train.parquet` is not included in this repository:
+
+```bash
+python -m rebalance calibrate --input data/train.parquet \
+  --cutoff 2024-06-02 --in-stock-replay --output data/networks-in-stock.json
+python -m rebalance calibrate --input data/train.parquet \
+  --cutoff 2024-06-02 --include-replay --output data/networks-replay.json
+```
+
+### Saved outputs
+
+| File | Purpose |
+|---|---|
+| `config.yaml`, `manifest.json`, `run.json` | Run settings, effective network configurations, and experiment scope |
+| `replications.csv` | Metrics for each policy and replication |
+| `summary.csv` | Means, standard deviations, counts, and available diagnostics |
+| `paired_differences.csv` | Within-replication differences and confidence intervals |
+| `window_comparison.csv` | Cost, service, and forecast metrics by window |
+| `spike_recovery.csv` | Costs during the temporary shock and recovery period, where applicable |
+| `city_comparison.csv` | Empirical results grouped by city, where applicable |
+| `daily.csv.gz` | Optional daily inventory, demand, transfer, and recovery records |
+
+In the two-route results, paired differences are `treatment - baseline`; negative cost differences favor the treatment. Cost differences in this file are total horizon costs. Divide by the number of store-days to compare them with the main table.
+
+The earlier synthetic results are retained in `outputs/synthetic/`, including an independent tuning batch. Signed forecast bias is missing for its first three scenarios because those saved runs predate that metric. The main synthetic results above all come from `outputs/ssa/`.
+
+

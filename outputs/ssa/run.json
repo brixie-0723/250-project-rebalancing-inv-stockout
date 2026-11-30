@@ -1,0 +1,11 @@
+{
+  "phase": "evaluation",
+  "scenarios": [
+    "stationary",
+    "spatial_shift",
+    "upward_drift",
+    "temporary_spike"
+  ],
+  "sweep": true,
+  "jobs": 480
+}
