@@ -1,0 +1,14 @@
+extends: defaults.yaml
+network:
+  calibration_file: data/networks-in-stock.json
+simulation:
+  days: 23
+  replications: 10
+demand:
+  replay_source: observed
+scenarios:
+  in_stock_reference: {}
+  in_stock_low_inventory:
+    inventory: {coverage: 0.75, initial_coverage: 0.75}
+sweep:
+  estimation.window: [7, 14, 60]

@@ -1,0 +1,9 @@
+{
+  "phase": "evaluation",
+  "scenarios": [
+    "in_stock_reference",
+    "in_stock_low_inventory"
+  ],
+  "sweep": true,
+  "jobs": 2400
+}

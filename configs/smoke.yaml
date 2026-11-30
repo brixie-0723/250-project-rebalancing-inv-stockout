@@ -1,0 +1,8 @@
+extends: base.yaml
+simulation:
+  days: 14
+  warmup: 14
+  replications: 1
+  save_daily: true
+estimation:
+  window: 14

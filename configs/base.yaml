@@ -1,0 +1,12 @@
+extends: defaults.yaml
+scenarios:
+  stationary: {}
+  spatial_shift:
+    demand: {shift_kind: step}
+  upward_drift:
+    # Starting 30% into evaluation, all store rates rise 30% over half the horizon.
+    demand: {shift_kind: drift, shift_duration: 0.5, shift_strength: 0, aggregate_spike: 0.30}
+  temporary_spike:
+    demand: {shift_kind: spike, spike_days: 14}
+sweep:
+  estimation.window: [7, 14, 60]

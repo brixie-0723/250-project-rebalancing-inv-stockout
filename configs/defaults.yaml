@@ -1,0 +1,48 @@
+simulation:
+  seed: 20261129
+  tuning_seed: 20261001
+  days: 180
+  warmup: 60
+  replications: 30
+  policies: [none, naive, censored, oracle]
+  save_daily: false
+  workers: 1
+network:
+  means: [10, 15, 20, 25, 30]
+  calibration_file: null  # path to generated JSON; null uses synthetic means
+  arc_capacity: 15       # units per ordered pair per night, null = unlimited
+  total_capacity: 25     # total units transferred per night, null = unlimited
+  store_capacity: null  # optional opening inventory cap on transfers in; overflow from own stock allowed
+  topology: complete    # complete or ring
+estimation:
+  window: 28
+  min_rate: 0.0001
+  max_rate: 150.0       # upper bound; sensitivity test, not true demand information
+  fallback_rate: 15.0   # common initial rate if all exposures are zero
+  decay: 1.0            # optional exponential weighting; 1 = ordinary MLE
+inventory:
+  coverage: 0.95
+  initial_coverage: 1.5
+  replenishment_noise: 0.0 # lognormal multiplier, sigma
+  supply_tilt: 0.0         # fixed supply imbalance, normalized to preserve total before rounding
+costs:
+  holding: 1.0
+  shortage: 5.0
+  transfer: 0.5
+  distance_cost: 0.0      # extra cost per ring-index distance; proxy, not geography
+  # No purchase price: supply is identical across policies.
+demand:
+  distribution: poisson
+  shift_kind: none
+  shift_start: 0.30       # fraction of evaluation horizon; warmup stays unshifted
+  shift_duration: 0.15
+  shift_strength: 1.0     # log-odds tilt across stores; aggregate conserved
+  aggregate_spike: 0.0    # additional multiplier minus one, during shift profile
+  weekday_factors: [1, 1, 1, 1, 1, 1, 1]
+  use_empirical_weekday: false
+  use_empirical_correlation: false
+  log_sigma: 0.0
+  correlation: 0.0
+  ar1: 0.0
+  nb_size: 5.0
+  mixture_strength: 0.65  # 50:50 Poisson mixture with rates mean*(1 +/- strength)

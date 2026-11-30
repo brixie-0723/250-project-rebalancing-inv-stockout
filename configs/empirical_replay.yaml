@@ -1,0 +1,15 @@
+extends: defaults.yaml
+network:
+  calibration_file: data/networks-replay.json
+simulation:
+  days: 23
+  replications: 10
+  policies: [naive, censored]
+demand:
+  replay_imputation: central
+scenarios:
+  historical_replay: {}
+  historical_replay_low_inventory:
+    inventory: {coverage: 0.75, initial_coverage: 0.75}
+sweep:
+  estimation.window: [7, 14, 60]
