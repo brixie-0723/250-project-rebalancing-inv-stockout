@@ -1,4 +1,4 @@
-# Stockout-aware Inventory Rebalancing
+# Stockout-aware Rolling Demand Learning for Daily Inventory Rebalancing
 
 This repository studies how a retailer can learn demand from incomplete sales records and use that knowledge to move inventory between stores. It contains the simulator, demand estimators, overnight transfer optimizer, and experiments for the INDENG 250 project.
 
