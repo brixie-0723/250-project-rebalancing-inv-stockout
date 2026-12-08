@@ -1,0 +1,73 @@
+simulation:
+  seed: 20261129
+  tuning_seed: 20261001
+  days: 45
+  warmup: 60
+  replications: 10
+  policies:
+  - naive
+  - censored
+  save_daily: false
+  workers: 8
+network:
+  means:
+  - 10
+  - 15
+  - 20
+  - 25
+  - 30
+  calibration_file: data/networks-replay-50-50.json
+  arc_capacity: 15
+  total_capacity: 25
+  store_capacity: null
+  topology: complete
+estimation:
+  window: 28
+  min_rate: 0.0001
+  max_rate: 150.0
+  fallback_rate: 15.0
+  decay: 1.0
+inventory:
+  coverage: 0.95
+  initial_coverage: 1.5
+  replenishment_noise: 0.0
+  supply_tilt: 0.0
+costs:
+  holding: 1.0
+  shortage: 5.0
+  transfer: 0.5
+  distance_cost: 0.0
+demand:
+  distribution: poisson
+  shift_kind: none
+  shift_start: 0.3
+  shift_duration: 0.15
+  shift_strength: 1.0
+  aggregate_spike: 0.0
+  weekday_factors:
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  use_empirical_weekday: false
+  use_empirical_correlation: false
+  log_sigma: 0.0
+  correlation: 0.0
+  ar1: 0.0
+  nb_size: 5.0
+  mixture_strength: 0.65
+  replay_imputation: central
+scenarios:
+  historical_replay: {}
+  historical_replay_low_inventory:
+    inventory:
+      coverage: 0.75
+      initial_coverage: 0.75
+sweep:
+  estimation.window:
+  - 7
+  - 14
+  - 60
