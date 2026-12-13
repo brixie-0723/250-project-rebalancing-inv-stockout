@@ -1,0 +1,12 @@
+extends: ssa_empirical_in_stock.yaml
+network:
+  calibration_file: data/networks-in-stock-50-50.json
+estimation:
+  window: 14
+simulation:
+  days: 45
+  workers: 5
+  policies: [none, naive, censored, ssa_naive, ssa_aware, oracle]
+  window_sweep_policies: [naive, censored, ssa_naive, ssa_aware]
+sweep:
+  estimation.window: [7, 28, 60]

@@ -235,7 +235,7 @@ The next experiments should test negative binomial and mixture demand, compare r
 
 ### Installation and tests
 
-Use Python 3.10 or later and run commands from the repository root:
+The split experiments were verified with Python 3.10.18. Direct dependencies are pinned in `pyproject.toml`. Use a fresh environment and run commands from the repository root. The `data` extra is only needed to download or read the raw Parquet data.
 
 ```bash
 python -m pip install -e ".[test,data]"
@@ -286,6 +286,31 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m rebalance run \
   --config configs/ssa_empirical_replay.yaml --sweep --workers 4 \
   --output outputs/ssa_empirical_replay
 ```
+
+#### Alternative calibration and evaluation splits
+
+| Calibration / evaluation | Evaluation source | Networks | Days | Forecast windows (days) | Policy results |
+|---|---|---:|---:|---|---:|
+| 50/50 | [Observed sales](outputs/ssa_empirical_in_stock_50_50) | 13 | 45 | 7, 14, 28, 60 | 4,680 |
+| 50/50 | [Historical replay](outputs/ssa_empirical_replay_50_50) | 51 | 45 | 7, 14, 28, 60 | 18,360 |
+| 25/75 | [Historical replay](outputs/ssa_empirical_replay_25_75) | 50 | 68 | 14 | 6,000 |
+
+The split-specific JSON files in `data/` contain the unique networks and evaluation series from the corresponding `outputs/empirical_*/manifest.json` files. No five-store network met the observed-sales criteria for the 68-day evaluation. Each network uses 120 warm-up days and ten replications per supply setting. The 14-day base run includes all six policies. The 50/50 window sweep evaluates only the four learners because the no-transfer and oracle benchmarks do not depend on the forecast window.
+
+Run from the repository root with the checked-in inputs. The commands write to a separate directory to preserve the published results.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1
+for design in in_stock_50_50 replay_50_50 replay_25_75; do
+  name="ssa_empirical_${design}"
+  python -m rebalance run --config "configs/$name.yaml" --sweep --output "reruns/$name"
+  python -m rebalance plot --output "reruns/$name"
+done
+```
+
+The 25/75 configuration has an empty sweep. Use `window_comparison.csv` for pooled learner metrics and `replications.csv` for all policies, including benchmarks. Cost per store-day equals total cost divided by the number of evaluated store-days.
+
+#### Reports and calibration
 
 For any completed run, use `python -m rebalance plot --output DIR` to generate its reports. To rebuild the calibrated inputs, supply a local FreshRetailNet extract; `train.parquet` is not included in this repository:
 

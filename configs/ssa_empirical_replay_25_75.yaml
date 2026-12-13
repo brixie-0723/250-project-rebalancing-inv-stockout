@@ -1,0 +1,11 @@
+extends: ssa_empirical_replay.yaml
+network:
+  calibration_file: data/networks-replay-25-75.json
+estimation:
+  window: 14
+simulation:
+  days: 68
+  workers: 5
+  policies: [none, naive, censored, ssa_naive, ssa_aware, oracle]
+sweep:
+  estimation.window: []

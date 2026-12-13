@@ -1,0 +1,9 @@
+{
+  "phase": "evaluation",
+  "scenarios": [
+    "historical_replay",
+    "historical_replay_low_inventory"
+  ],
+  "sweep": false,
+  "jobs": 1000
+}

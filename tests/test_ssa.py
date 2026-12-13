@@ -100,3 +100,25 @@ def test_recovery_prefix_validation():
         assert 'stationary' not in cfg['scenarios']
     with pytest.raises(ValueError, match='recovery_window'):
         validate(merge(C, {'simulation': {'warmup': 60}}))
+
+
+@pytest.mark.parametrize("design, count, days, windows", [
+    ("in_stock_50_50", 13, 45, [14, 7, 28, 60]),
+    ("replay_50_50", 51, 45, [14, 7, 28, 60]),
+    ("replay_25_75", 50, 68, [14]),
+])
+def test_split_jobs(design, count, days, windows, monkeypatch):
+    monkeypatch.chdir(Path(__file__).parents[1])
+    config = load(f"configs/ssa_empirical_{design}.yaml")
+    learners = {"naive", "censored", "ssa_naive", "ssa_aware"}
+    seeds = {}
+    for cfg, net, seed, md in jobs(config, config["scenarios"], True, "evaluation"):
+        sim = cfg["simulation"]
+        assert sim["days"] == len(net["replay"]["dates"]) == days
+        assert sim["warmup"] == 120
+        w = md["window"]
+        assert set(sim["policies"]) == (learners | {"none", "oracle"} if w == 14 else learners)
+        seeds.setdefault(w, []).append((md["scenario"], net["id"], seed))
+    assert list(seeds) == windows
+    assert len(set(seeds[14])) == 2 * count * 10
+    assert all(batch == seeds[14] for batch in seeds.values())

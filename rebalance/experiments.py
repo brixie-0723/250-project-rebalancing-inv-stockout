@@ -29,7 +29,12 @@ def jobs(c, selected, sweep, phase):
         variants.extend((f'{k}={json.dumps(v,separators=(",",":"))}',override_at(k,v)) for k,values in c.get('sweep',{}).items() for v in values)
     for name in selected:
         for variant,ov in variants:
-            config=merge(merge(c,c['scenarios'][name]),ov); validate(config)
+            config = merge(merge(c, c['scenarios'][name]), ov)
+            # Window-independent benchmarks need only be evaluated at the base window.
+            sim = config['simulation']
+            if 'window' in ov.get('estimation', {}) and 'window_sweep_policies' in sim:
+                sim['policies'] = sim['window_sweep_policies']
+            validate(config)
             for net in networks(config):
                 for rep in range(config['simulation']['replications']):
                     base_seed=config['simulation']['seed' if phase=='evaluation' else 'tuning_seed']
