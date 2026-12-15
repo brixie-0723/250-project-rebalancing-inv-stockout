@@ -13,11 +13,6 @@ simulation:
   - oracle
   save_daily: false
   workers: 5
-  window_sweep_policies:
-  - naive
-  - censored
-  - ssa_naive
-  - ssa_aware
 network:
   means:
   - 10

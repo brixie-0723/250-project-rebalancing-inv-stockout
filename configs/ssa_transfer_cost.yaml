@@ -1,0 +1,9 @@
+extends: ssa.yaml
+# Use the spatial_shift scenario only. The base transfer charge is 0.5.
+simulation:
+  workers: 1
+estimation:
+  window: 28
+sweep:
+  estimation.window: []
+  costs.transfer: [2, 5.5]

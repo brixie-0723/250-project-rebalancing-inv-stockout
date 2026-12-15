@@ -16,13 +16,7 @@
           "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -536,13 +530,7 @@
           "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -1056,13 +1044,7 @@
           "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -1576,13 +1558,7 @@
           "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -2096,13 +2072,7 @@
           "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -2616,13 +2586,7 @@
           "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -3136,13 +3100,7 @@
           "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -3656,13 +3614,7 @@
           "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -4176,13 +4128,7 @@
           "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -4696,13 +4642,7 @@
           "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -5216,13 +5156,7 @@
           "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -5736,13 +5670,7 @@
           "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -6256,13 +6184,7 @@
           "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -6768,19 +6690,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -7286,19 +7204,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -7804,19 +7718,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -8322,19 +8232,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -8840,19 +8746,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -9358,19 +9260,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -9876,19 +9774,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -10394,19 +10288,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -10912,19 +10802,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -11430,19 +11316,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -11948,19 +11830,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -12466,19 +12344,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -12984,19 +12858,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -13502,19 +13372,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -14020,19 +13886,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -14538,19 +14400,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -15056,19 +14914,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -15574,19 +15428,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -16092,19 +15942,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -16610,19 +16456,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -17128,19 +16970,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -17646,19 +17484,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -18164,19 +17998,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -18682,19 +18512,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -19200,19 +19026,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -19718,19 +19540,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -20236,19 +20054,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -20754,19 +20568,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -21272,19 +21082,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -21790,19 +21596,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -22308,19 +22110,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -22826,19 +22624,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -23344,19 +23138,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -23862,19 +23652,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -24380,19 +24166,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -24898,19 +24680,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -25416,19 +25194,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -25934,19 +25708,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -26452,19 +26222,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -26978,13 +26744,7 @@
           "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -27498,13 +27258,7 @@
           "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -28018,13 +27772,7 @@
           "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -28538,13 +28286,7 @@
           "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -29058,13 +28800,7 @@
           "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -29578,13 +29314,7 @@
           "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -30098,13 +29828,7 @@
           "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -30618,13 +30342,7 @@
           "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -31138,13 +30856,7 @@
           "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -31658,13 +31370,7 @@
           "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -32178,13 +31884,7 @@
           "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -32698,13 +32398,7 @@
           "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -33218,13 +32912,7 @@
           "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -33730,19 +33418,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -34248,19 +33932,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -34766,19 +34446,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -35284,19 +34960,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -35802,19 +35474,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -36320,19 +35988,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -36838,19 +36502,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -37356,19 +37016,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -37874,19 +37530,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -38392,19 +38044,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -38910,19 +38558,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -39428,19 +39072,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -39946,19 +39586,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -40464,19 +40100,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -40982,19 +40614,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -41500,19 +41128,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -42018,19 +41642,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -42536,19 +42156,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -43054,19 +42670,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -43572,19 +43184,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -44090,19 +43698,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -44608,19 +44212,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -45126,19 +44726,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -45644,19 +45240,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -46162,19 +45754,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -46680,19 +46268,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -47198,19 +46782,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -47716,19 +47296,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -48234,19 +47810,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -48752,19 +48324,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -49270,19 +48838,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -49788,19 +49352,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -50306,19 +49866,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -50824,19 +50380,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -51342,19 +50894,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -51860,19 +51408,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -52378,19 +51922,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -52896,19 +52436,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [
@@ -53414,19 +52950,15 @@
         "warmup": 120,
         "replications": 10,
         "policies": [
+          "none",
           "naive",
           "censored",
           "ssa_naive",
-          "ssa_aware"
+          "ssa_aware",
+          "oracle"
         ],
         "save_daily": false,
-        "workers": 5,
-        "window_sweep_policies": [
-          "naive",
-          "censored",
-          "ssa_naive",
-          "ssa_aware"
-        ]
+        "workers": 5
       },
       "network": {
         "means": [

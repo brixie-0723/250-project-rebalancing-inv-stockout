@@ -8,4 +8,4 @@ simulation:
   workers: 5
   policies: [none, naive, censored, ssa_naive, ssa_aware, oracle]
 sweep:
-  estimation.window: []
+  estimation.window: [7, 28, 60]

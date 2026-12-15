@@ -4,6 +4,6 @@
     "historical_replay",
     "historical_replay_low_inventory"
   ],
-  "sweep": false,
-  "jobs": 1000
+  "sweep": true,
+  "jobs": 4000
 }

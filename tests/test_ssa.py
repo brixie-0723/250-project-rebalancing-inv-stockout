@@ -105,7 +105,9 @@ def test_recovery_prefix_validation():
 @pytest.mark.parametrize("design, count, days, windows", [
     ("in_stock_50_50", 13, 45, [14, 7, 28, 60]),
     ("replay_50_50", 51, 45, [14, 7, 28, 60]),
-    ("replay_25_75", 50, 68, [14]),
+    ("replay_25_75", 50, 68, [14, 7, 28, 60]),
+    ("in_stock", 30, 23, [28, 7, 14, 60]),
+    ("replay", 51, 23, [28, 7, 14, 60]),
 ])
 def test_split_jobs(design, count, days, windows, monkeypatch):
     monkeypatch.chdir(Path(__file__).parents[1])
@@ -117,7 +119,7 @@ def test_split_jobs(design, count, days, windows, monkeypatch):
         assert sim["days"] == len(net["replay"]["dates"]) == days
         assert sim["warmup"] == 120
         w = md["window"]
-        assert set(sim["policies"]) == (learners | {"none", "oracle"} if w == 14 else learners)
+        assert set(sim["policies"]) == learners | {"none", "oracle"}
         seeds.setdefault(w, []).append((md["scenario"], net["id"], seed))
     assert list(seeds) == windows
     assert len(set(seeds[14])) == 2 * count * 10

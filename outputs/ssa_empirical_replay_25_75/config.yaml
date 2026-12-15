@@ -71,7 +71,10 @@ scenarios:
       coverage: 0.75
       initial_coverage: 0.75
 sweep:
-  estimation.window: []
+  estimation.window:
+  - 7
+  - 28
+  - 60
 ssa:
   recovery_window: 60
   forecast_gamma: 0.0

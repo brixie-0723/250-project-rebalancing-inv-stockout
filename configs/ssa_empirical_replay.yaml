@@ -1,6 +1,6 @@
 extends: empirical_replay.yaml
 simulation:
-  policies: [naive, censored, ssa_naive, ssa_aware]
+  policies: [none, naive, censored, ssa_naive, ssa_aware, oracle]
   warmup: 120
 ssa:
   recovery_window: 60
